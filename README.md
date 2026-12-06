@@ -3,11 +3,13 @@
 A Streamlit app for exploring uniformly sampled waveforms with Empirical Mode
 Decomposition (EMD) and the Fast Fourier Transform (FFT).
 
+![FFT spectrum with peaks at 50 Hz and 150 Hz](assets/fft-spectrum.webp)
+
 ## Features
 
-- Upload a CSV or MATLAB waveform, or try a built-in synthetic fault signal sampled at 2,000 Hz.
+- Upload a CSV or MATLAB waveform, or try the built-in synthetic fault signal sampled at 2,000 Hz.
 - View RMS, peak-to-peak amplitude, crest factor, and Pearson kurtosis.
-- Inspect the intrinsic mode functions (IMFs) and EMD residue.
+- Inspect intrinsic mode functions (IMFs) and the EMD residue.
 - Plot one-sided FFT amplitude spectra with the mean removed.
 - Export time, the original signal, all IMFs, and the residue to CSV.
 
@@ -23,32 +25,28 @@ python app.py
 Open the local URL shown in the terminal. If Streamlit prompts for an email
 on the first run, press Enter to skip it. Press Ctrl+C to stop the app.
 
-## Upload a waveform
+## Try the example waveform
 
-Enter the original sampling rate in Hz. Each row is one equally spaced sample.
-The selected waveform must contain at least four finite numeric samples.
+1. Download [`demo_waveform.csv`](examples/demo_waveform.csv).
+2. Select **Upload CSV / MAT**, upload the file, and choose the `amplitude` column.
+3. Set **Sampling rate (Hz)** to `1000`.
+4. Open **FFT Spectrum** and select **Original signal**.
 
-**CSV** files need a header. For example, save the text below as `waveform.csv`,
-select the `amplitude` column, and enter `1000` Hz as its sampling rate.
+The screenshot above shows the expected peaks at **50 Hz** and **150 Hz**,
+with amplitudes of **1.0** and **0.4**, respectively.
 
-```csv
-amplitude
-0.0
-0.7
-1.0
-0.7
-0.0
--0.7
--1.0
--0.7
-```
+## Upload your own waveform
 
-**MAT** files can contain a real numeric row vector, column vector, or
-samples-by-channels matrix. For a matrix, select the channel by its zero-based
-column index. For MATLAB v7.3 files, resave as v7 or export to CSV.
+Enter the original sampling rate in Hz. The waveform must contain at least
+four finite numeric samples at equally spaced time intervals.
+
+- **CSV** files need a header. Select the column that contains the waveform.
+- **MAT** files can contain a real numeric row vector, column vector, or
+  samples-by-channels matrix. For a matrix, select the channel using its
+  zero-based column index. For MATLAB v7.3 files, resave as v7 or export to CSV.
 
 ## CSV output
 
 The export includes `time_s`, `signal`, one `imf_N` column per extracted IMF,
-and `residue`. The **Max IMF plots** control limits the number of plots.
-The export always includes every extracted IMF.
+and `residue`. **Max IMF plots** controls how many IMFs appear in the plot
+view. The CSV includes every extracted IMF.
