@@ -50,3 +50,4 @@ four finite numeric samples at equally spaced time intervals.
 The export includes `time_s`, `signal`, one `imf_N` column per extracted IMF,
 and `residue`. **Max IMF plots** controls how many IMFs appear in the plot
 view. The CSV includes every extracted IMF.
+[Open the live demo](https://emd-signal-explorer.streamlit.app/)
