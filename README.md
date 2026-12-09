@@ -1,5 +1,7 @@
 # EMD Signal Explorer
 
+[![Python tests](https://github.com/rizafulislam/emd-signal-explorer/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/rizafulislam/emd-signal-explorer/actions/workflows/tests.yml)
+
 A Streamlit app for exploring uniformly sampled waveforms with Empirical Mode
 Decomposition (EMD) and the Fast Fourier Transform (FFT).
 
